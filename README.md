@@ -31,3 +31,23 @@ iPhone Safari에서 "홈 화면에 추가"로 설치하면 앱처럼 쓸 수 있
 
 ## 자동 기능 테스트
 `tests/e2e.js`는 iPhone 13, iPhone SE 화면 크기에서 모든 화면과 기능을 자동으로 눌러 보는 테스트입니다.
+
+## 안드로이드 앱 (Capacitor)
+웹앱을 그대로 감싼 안드로이드 앱입니다. 기록은 기기 안에 저장되며 인터넷 없이 동작합니다.
+
+### APK 받기 (가장 쉬운 방법)
+GitHub 저장소의 Actions 탭에서 "Android APK" 실행(Run workflow) → 완료 후 Artifacts의 `word-app-debug-apk`를 내려받아 압축을 풀면 `app-debug.apk`가 있습니다. 폰에서 설치할 때 "출처를 알 수 없는 앱 설치"를 허용해야 합니다.
+
+### 직접 빌드
+필요: Node 20 이상, JDK 21, Android SDK
+```
+npm ci
+npm run apk      # android/app/build/outputs/apk/debug/app-debug.apk
+```
+Android Studio로 열려면 `npm run sync` 후 `android/` 폴더를 엽니다.
+
+### 웹 파일을 고친 뒤
+`npm run sync`로 앱에 반영합니다. 앱 ID는 `capacitor.config.json`의 `appId`(com.wordapp.english)입니다.
+
+### Play 스토어 배포
+디버그 APK는 스토어에 올릴 수 없습니다. 올리려면 Play Console 개발자 계정(25달러), 서명 키(release keystore), AAB 빌드(`./gradlew bundleRelease`)가 필요합니다.
